@@ -7,6 +7,11 @@
  */
 @import (reference) "../common/_include.part.less";
 
+/* 아이콘 + 텍스트 버튼 치수 */
+@btn-icon-side-padding: @padding-6; // 12px
+@btn-text-side-padding: @padding-7; // 16px
+@btn-icon-gap:          @gap-3;     // 6px
+
 /* ==========================================================================
    Mixins
    ========================================================================== */
@@ -92,11 +97,11 @@
 		background-position: center;
 		background-repeat: no-repeat;
 		background-size: contain;
-		margin-right: @size-component-gap;
+		margin-right: @btn-icon-gap;
 	}
-	
+
 	&.cl-icon-align-right .cl-icon {
-		margin: 0 0 0 @size-component-gap;
+		margin: 0 0 0 @btn-icon-gap;
 	}
 	
 	&.cl-icon-align-top .cl-icon {
@@ -129,6 +134,15 @@
 
 .cl-button[class*="btn-"] {
 	#btn--base();
+}
+
+/* --- 아이콘 + 텍스트 버튼 여백 (아이콘 쪽 12px, 텍스트 쪽 16px) --- */
+.cl-button.cl-icon-align-left {
+	padding: @size-button-padding-y @btn-text-side-padding @size-button-padding-y @btn-icon-side-padding;
+}
+
+.cl-button.cl-icon-align-right {
+	padding: @size-button-padding-y @btn-icon-side-padding @size-button-padding-y @btn-text-side-padding;
 }
 
 /* --- primary --- */
@@ -447,7 +461,13 @@
 .btn-text {
 	#btn--default(@color-button-text-fill-default, transparent, @color-component-text);
 	padding: @size-button-text-padding-y @size-button-text-padding-x;
-	
+
+	/* 텍스트형 버튼은 아이콘이 있어도 기존 여백 유지 */
+	&.cl-icon-align-left,
+	&.cl-icon-align-right {
+		padding: @size-button-text-padding-y @size-button-text-padding-x;
+	}
+
 	&:not(.cl-disabled):hover,
 	&:not(.cl-disabled).cl-hover {
 		#btn--hover(@color-button-text-fill-hover, transparent, @color-component-text);
