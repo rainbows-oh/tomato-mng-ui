@@ -621,3 +621,35 @@
 		stroke-opacity: 1 !important;
 	}
 }
+
+
+.cl-container.loader-overlay {
+	background-color: rgba(255, 255, 255, 0.70);
+	
+	/* 로드마스크 스피너 (udcComLoadmask) */
+	.cl-container.pse-spinner {
+		border-radius: 50%;
+		background: conic-gradient(from 90deg, rgba(29, 78, 216, 0) 0deg, rgba(29, 78, 216, .75) 270deg, transparent 270deg);
+		-webkit-mask: ~"radial-gradient(farthest-side, transparent calc(100% - 5.25px), #000 calc(100% - 5.25px))";
+		mask: ~"radial-gradient(farthest-side, transparent calc(100% - 5.25px), #000 calc(100% - 5.25px))";
+		animation: pse-spin 1s linear infinite;
+	
+		/* 호 끝의 둥근 점 */
+		&::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 50%;
+			width: 5.25px;
+			height: 5.25px;
+			margin-left: -2.625px;
+			border-radius: 50%;
+			background: rgba(29, 78, 216, .75);
+		}
+	}
+	
+	@keyframes pse-spin {
+		to { transform: rotate(360deg); }
+	}
+}
+
