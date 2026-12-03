@@ -627,7 +627,7 @@
           <cl:formlayout std:sid="f-layout-a06e4220" scrollable="false" hspace="20px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
             <cl:rows length="36" unit="PIXEL" autoSizing="true" syncminlength="false"/>
             <cl:rows length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="transparent" minlength="744" syncminlength="false"/>
-            <cl:columns length="1" unit="FRACTION" minlength="938"/>
+            <cl:columns length="1" unit="FRACTION" minlength="923"/>
             <cl:columns length="320" unit="PIXEL"/>
           </cl:formlayout>
         </cl:group>
@@ -707,7 +707,7 @@
     <cl:formlayout std:sid="f-layout-2249942f" scrollable="true" hspace="0px" vspace="0px">
       <cl:rows length="48" unit="PIXEL" autoSizing="true" syncminlength="false"/>
       <cl:rows length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent" minlength="848"/>
-      <cl:columns length="1" unit="FRACTION" minlength="1326"/>
+      <cl:columns length="1" unit="FRACTION" minlength="1311"/>
     </cl:formlayout>
   </body>
   <std:studiosetting>
