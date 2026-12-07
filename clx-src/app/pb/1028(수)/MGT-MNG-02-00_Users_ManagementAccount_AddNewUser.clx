@@ -233,7 +233,7 @@
               <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent" minlength="0"/>
             </cl:formlayout>
           </cl:group>
-          <cl:group std:sid="group-2690adee" id="grp19" class="row">
+          <cl:group std:sid="group-2690adee" id="grp19">
             <cl:attribute name="mobile-column-count" value="1"/>
             <cl:verticaldata std:sid="v-data-b1393710" width="934px" height="108px" autosize="height"/>
             <cl:group std:sid="group-e6d2009f" id="grp20">
