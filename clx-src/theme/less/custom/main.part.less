@@ -155,7 +155,22 @@
 	.cl-container.side-menu {
 		background-color: @secondary-90;
 		padding: 12px 16px;
-		
+
+		/* 사이드 메뉴 안의 스크롤바만 프로젝트 색상 (나머지는 reset.part.less 의 Chrome 기본 회색) */
+		&::-webkit-scrollbar-thumb,
+		&::-webkit-scrollbar-thumb:hover,
+		::-webkit-scrollbar-thumb,
+		::-webkit-scrollbar-thumb:hover {
+			background-color: #515D92;
+		}
+
+		@supports (-moz-appearance: none) {
+			&,
+			* {
+				scrollbar-color: #515D92 transparent;
+			}
+		}
+
 		.cl-container.side-header {
 			.cl-button.btn-exp {
 				padding: 0px;

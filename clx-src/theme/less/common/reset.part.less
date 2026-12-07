@@ -69,6 +69,44 @@ body {
 	color: @color-text-inverse
 }
 
+/* ==========================================================================
+   Scrollbar — 브라우저 기본(네이티브) 스크롤바
+   @note Chrome/Edge 는 ::-webkit-scrollbar 로 폭 4px 까지 지정된다.
+         scrollbar-width / scrollbar-color 를 같이 쓰면 Chrome 121+ 에서 ::-webkit-scrollbar 가 무시되므로
+         그 두 속성은 Firefox 에서만 적용한다 (Firefox 는 폭을 px 로 지정할 수 없어 thin 으로 대체).
+   ========================================================================== */
+@scrollbar-size:        4px;
+@scrollbar-radius:      2px;
+@scrollbar-thumb:       #C1C1C1; // Chrome 기본 스크롤바 thumb 색
+@scrollbar-thumb-hover: #A8A8A8; // Chrome 기본 스크롤바 thumb hover 색
+/* 메인 사이드 메뉴(.side-menu)의 스크롤바 색은 main.part.less 에서 따로 지정 */
+
+::-webkit-scrollbar {
+	width: @scrollbar-size;
+	height: @scrollbar-size;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: @scrollbar-thumb;
+	border-radius: @scrollbar-radius;
+
+	&:hover {
+		background-color: @scrollbar-thumb-hover;
+	}
+}
+
+@supports (-moz-appearance: none) {
+	* {
+		scrollbar-color: @scrollbar-thumb transparent;
+		scrollbar-width: thin;
+	}
+}
+
 h1,
 h2,
 h3,
