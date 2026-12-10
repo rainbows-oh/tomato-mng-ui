@@ -79,7 +79,12 @@
 	transition: @transition-base;
 	white-space: nowrap;
 	padding: 0px 16px;
-	
+
+	/* 내용 영역을 버튼 폭 안으로 제한 — 넘치는 텍스트에 말줄임(...)이 적용되도록 */
+	.cl-text-wrapper {
+		max-width: 100%;
+	}
+
 	.cl-text {
         overflow:      hidden;
 		padding: 0;
