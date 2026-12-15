@@ -105,6 +105,21 @@
 	font-weight: @font-weight-normal;
 	overflow: hidden; /* radius 안쪽으로 헤더·행 배경 자르기 */
 
+	/* 그리드 안의 스크롤바만 6px (나머지는 reset.part.less 의 4px) */
+	::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+
+	/* 런타임이 스크롤 영역을 5px(공통 4px + 1)로 고정하므로 7px(6px + 1)로 넓혀 잘리지 않게 한다 */
+	.cl-blank:has(> .cl-scrollbar[style*="overflow-x:auto"]) {
+		height: 7px !important; /* 가로 스크롤 */
+	}
+
+	.cl-blank:has(> .cl-scrollbar[style*="overflow-y:auto"]) {
+		width: 7px !important; /* 세로 스크롤 */
+	}
+
 	> :not([class]) {
 		min-height: auto !important;
 	}
