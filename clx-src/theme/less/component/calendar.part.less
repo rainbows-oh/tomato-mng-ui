@@ -528,6 +528,73 @@
 	}
 }
 
+/* 작은 모바일(375px 이하): 320px 화면에서도 7칸이 여유 있게 들어가도록 여백·날짜 칸을 줄임 */
+@media only screen and (max-width: 375px) {
+	.cl-calendar.cl-calendar-day:not(.cl-anniversaries) {
+		.cl-calendar-header {
+			padding: 10px 8px 8px;
+			font-size: 14px;   // 연·월 글자
+			
+			.cl-calendar-header-before,
+			.cl-calendar-header-prev,
+			.cl-calendar-header-next,
+			.cl-calendar-header-after {
+				width: 28px;
+				height: 28px;
+				min-width: 28px;
+				min-height: 28px;
+			}
+		}
+		
+		.cl-calendar-content-wrapper {
+			padding: 0 8px 8px;
+			
+			.cl-calendar-content {
+				font-size: 13px;
+				
+				.cl-calendar-content-header {
+					width: 40px;
+					padding-bottom: 8px;
+				}
+				
+				.cl-calendar-content-day,
+				.cl-other-month {
+					width: 40px;
+					height: 38px;
+					padding: 3px 0 7px;
+					
+					.cl-text {
+						width: 28px;
+						height: 28px;
+					}
+				}
+				
+				/* 오늘 dot 도 줄인 숫자 박스 아래로 */
+				.cl-calendar-content-day.cl-calendar-defaultdate::after {
+					top: 32px;
+					width: 4px;
+					height: 4px;
+				}
+			}
+		}
+		
+		.cl-calendar-footer {
+			padding: 0 8px 8px;
+		}
+	}
+}
+
+/* 340px 이하(320px 화면): 팝업 양옆에 여유가 남도록 날짜 칸 폭만 한 번 더 줄임 (36 × 7 = 252px) */
+@media only screen and (max-width: 340px) {
+	.cl-calendar.cl-calendar-day:not(.cl-anniversaries) .cl-calendar-content-wrapper .cl-calendar-content {
+		.cl-calendar-content-header,
+		.cl-calendar-content-day,
+		.cl-other-month {
+			width: 36px;
+		}
+	}
+}
+
 /* 일 선택 달력 — 활성 상태 (Selected · Today · Urgent 는 hover 변화 없음) */
 .cl-calendar-day:not(.cl-anniversaries):not(.cl-disabled) .cl-calendar-content-wrapper .cl-calendar-content {
 	.cl-calendar-content-day,
