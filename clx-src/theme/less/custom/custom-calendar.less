@@ -30,6 +30,7 @@
 		background-size: 24px 24px;
 		border: 0;
 		box-shadow: none;
+		padding: 0px;
 		
 		&.cal-nav-prev {
 			background-image: url("@{img-path}/icons/ico_angle_left.svg");
@@ -49,12 +50,34 @@
 		}
 	}
 	
-	.cl-output.cal-month-title {
+	/* 월 이동 화살표 (헤더) */
+	.cl-container.cal-header .cl-button.cal-nav-btn {
+		background-size: 20px 20px;
+	}
+	
+	/* 월 제목 버튼: 글자 + 바로 뒤 달력 아이콘 (너비는 flowlayout 의 autosize 로 글자에 맞춘다) */
+	.cl-container.cal-header .cl-button.cal-month-title {
+		background: transparent url("@{img-path}/icons/ico_date.svg") no-repeat right 4px center;
+		background-size: 16px 16px;
+		border: 0;
+		border-radius: 6px;
+		box-shadow: none;
 		color: @gray-90;
-		font-size: 19px;
-		font-weight: 700;
+		font-size: 16px;
+		font-weight: 400;
 		line-height: 28px;
-		text-align: center;
+		padding: 0 26px 0 4px; /* 오른쪽 26 = 아이콘 16 + 간격 6 + 여백 4 */
+	}
+	
+	/* hover 표시는 마우스가 있는 기기에서만 (터치 기기는 누른 뒤에도 hover 가 남는다) */
+	@media (hover: hover) {
+		.cl-container.cal-header .cl-button.cal-month-title {
+			&:not(.cl-disabled):hover,
+			&:not(.cl-disabled).cl-hover {
+				color: @primary-70;
+				text-decoration: underline;
+			}
+		}
 	}
 	
 	/* --- 코드 배지 (달력 칩 / 오른쪽 패널 공용) --- */
@@ -562,6 +585,37 @@
 			line-height: normal;
 			margin-bottom: 3px;
 			padding: 1px 6px;
+		}
+	}
+	
+	/* 연·월 선택 팝업 */
+	.cl-container.cal-month-pop {
+		background-color: @white;
+		border: 1px solid @gray-30;
+		border-radius: 10px;
+		box-shadow: 0 8px 12px rgba(15, 23, 41, 0.18);
+		
+		.cl-button.cal-month-item {
+			background: @white;
+			border: 1px solid @gray-20;
+			border-radius: 6px;
+			box-shadow: none;
+			color: @gray-90;
+			font-size: 14px;
+			padding: 0;
+			
+			&:not(.cl-disabled):hover,
+			&:not(.cl-disabled).cl-hover {
+				border-color: @gray-30;
+				background: @gray-10;
+			}
+			
+			&.cal-month-on {
+				background: fade(@primary-70, 10%);
+				border-color: @primary-70;
+				color: @primary-70;
+				font-weight: 700;
+			}
 		}
 	}
 }
